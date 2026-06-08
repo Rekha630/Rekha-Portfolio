@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Baladasi Rekha — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css"/>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Syne', sans-serif;
+      color: #1a1a1a;
+      background: #ffffff;
+      overflow-x: hidden;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.25rem 2rem;
+      border-bottom: 0.5px solid #e5e5e5;
+      position: sticky;
+      top: 0;
+      background: #fff;
+      z-index: 100;
+    }
+
+    .nav-logo { font-size: 18px; font-weight: 800; letter-spacing: -0.5px; }
+    .nav-logo span { color: #1D9E75; }
+
+    .nav-links { display: flex; gap: 1.5rem; list-style: none; flex-wrap: wrap; }
+    .nav-links a {
+      font-size: 12px; font-weight: 600; text-decoration: none;
+      color: #666; letter-spacing: 0.04em; text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: #1a1a1a; }
+
+    .hero {
+      padding: 5rem 2rem 4rem;
+      border-bottom: 0.5px solid #e5e5e5;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      color: #1D9E75;
+      background: #E1F5EE;
+      padding: 4px 12px;
+      border-radius: 100px;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(32px, 7vw, 60px);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -2px;
+      margin-bottom: 1rem;
+      max-width: 600px;
+    }
+
+    .hero h1 .accent { color: #1D9E75; }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .hero-meta-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'DM Mono', monospace;
+      font-size: 13px;
+      color: #555;
+    }
+
+    .hero-meta-item i { color: #1D9E75; font-size: 15px; }
+
+    .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    .btn-primary {
+      padding: 12px 28px;
+      background: #1a1a1a;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-family: 'Syne', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: opacity 0.2s;
+      display: inline-block;
+    }
+    .btn-primary:hover { opacity: 0.8; }
+
+    .btn-ghost {
+      padding: 12px 28px;
+      background: transparent;
+      color: #1a1a1a;
+      border: 0.5px solid #ccc;
+      border-radius: 6px;
+      font-family: 'Syne', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: background 0.2s;
+    }
+    .btn-ghost:hover { background: #f5f5f5; }
+
+    .grid-bg {
+      position: absolute;
+      right: -40px; top: 40px;
+      width: 340px;
+      opacity: 0.04;
+      pointer-events: none;
+    }
+
+    section {
+      padding: 3.5rem 2rem;
+      border-bottom: 0.5px solid #e5e5e5;
+    }
+
+    .section-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #aaa;
+      margin-bottom: 0.4rem;
+    }
+
+    .section-title {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 2rem;
+    }
+
+    .objective-text {
+      font-family: 'DM Mono', monospace;
+      font-size: 14px;
+      font-weight: 300;
+      color: #444;
+      line-height: 1.8;
+      max-width: 700px;
+      border-left: 3px solid #1D9E75;
+      padding-left: 1.25rem;
+    }
+
+    .edu-list { display: flex; flex-direction: column; gap: 1.25rem; }
+
+    .edu-item {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 1.5rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 0.5px solid #e5e5e5;
+    }
+    .edu-item:last-child { border-bottom: none; padding-bottom: 0; }
+
+    .edu-year {
+      font-family: 'DM Mono', monospace;
+      font-size: 12px; color: #aaa; padding-top: 3px; line-height: 1.6;
+    }
+
+    .edu-degree { font-size: 15px; font-weight: 700; margin-bottom: 2px; }
+    .edu-school { font-size: 13px; color: #1D9E75; font-weight: 600; margin-bottom: 4px; }
+    .edu-detail {
+      font-size: 13px; color: #666;
+      font-family: 'DM Mono', monospace; font-weight: 300;
+    }
+
+    .skills-group { margin-bottom: 1.75rem; }
+    .skills-group:last-child { margin-bottom: 0; }
+
+    .skills-group-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #aaa;
+      margin-bottom: 0.75rem;
+    }
+
+    .skills-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .skill-chip {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      background: #f7f7f7;
+      border: 0.5px solid #e5e5e5;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .skill-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+    .dot-green  { background: #1D9E75; }
+    .dot-blue   { background: #378ADD; }
+    .dot-amber  { background: #BA7517; }
+    .dot-coral  { background: #D85A30; }
+    .dot-purple { background: #7F77DD; }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .project-card {
+      background: #fff;
+      border: 0.5px solid #e5e5e5;
+      border-radius: 12px;
+      padding: 1.5rem;
+      transition: border-color 0.2s, transform 0.15s;
+      position: relative;
+      overflow: hidden;
+    }
+    .project-card:hover { border-color: #bbb; transform: translateY(-2px); }
+    .project-card::before {
+      content: ''; position: absolute;
+      top: 0; left: 0; right: 0; height: 3px;
+    }
+    .card-green::before { background: #1D9E75; }
+    .card-blue::before  { background: #378ADD; }
+
+    .project-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 0.75rem;
+    }
+
+    .project-icon {
+      width: 42px; height: 42px;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+    .icon-green { background: #E1F5EE; }
+    .icon-blue  { background: #E6F1FB; }
+
+    .project-name { font-size: 15px; font-weight: 700; margin-bottom: 0.4rem; letter-spacing: -0.3px; line-height: 1.3; }
+    .project-desc {
+      font-size: 13px; color: #555; line-height: 1.6;
+      font-family: 'DM Mono', monospace; font-weight: 300;
+      margin-bottom: 0.5rem;
+    }
+    .project-outcome {
+      font-size: 12px; color: #1D9E75;
+      font-family: 'DM Mono', monospace; font-weight: 400;
+      margin-bottom: 1rem;
+      display: flex; align-items: flex-start; gap: 6px;
+    }
+
+    .project-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag {
+      font-size: 11px;
+      font-family: 'DM Mono', monospace;
+      padding: 3px 10px;
+      border-radius: 4px;
+      font-weight: 500;
+    }
+    .tag-green  { background: #E1F5EE; color: #0F6E56; }
+    .tag-blue   { background: #E6F1FB; color: #185FA5; }
+    .tag-amber  { background: #FAEEDA; color: #854F0B; }
+    .tag-gray   { background: #f5f5f5; color: #666; }
+    .tag-purple { background: #EEEDFE; color: #534AB7; }
+
+    .intern-list { display: flex; flex-direction: column; gap: 1.5rem; }
+
+    .intern-item {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 1.5rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 0.5px solid #e5e5e5;
+    }
+    .intern-item:last-child { border-bottom: none; padding-bottom: 0; }
+
+    .intern-duration {
+      font-family: 'DM Mono', monospace;
+      font-size: 12px; color: #aaa; padding-top: 3px; line-height: 1.6;
+    }
+
+    .intern-role { font-size: 15px; font-weight: 700; margin-bottom: 2px; }
+    .intern-company { font-size: 13px; color: #1D9E75; font-weight: 600; margin-bottom: 0.5rem; }
+    .intern-desc {
+      font-size: 13px; color: #666; line-height: 1.6;
+      font-family: 'DM Mono', monospace; font-weight: 300;
+    }
+
+    .achieve-list { display: flex; flex-direction: column; gap: 10px; }
+
+    .achieve-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 16px;
+      background: #f7f7f7;
+      border: 0.5px solid #e5e5e5;
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: 'DM Mono', monospace;
+      font-weight: 400;
+      color: #333;
+    }
+
+    .achieve-item i { color: #1D9E75; font-size: 16px; margin-top: 1px; flex-shrink: 0; }
+
+    .strengths-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+    }
+
+    .strength-card {
+      padding: 1.25rem;
+      background: #f7f7f7;
+      border: 0.5px solid #e5e5e5;
+      border-radius: 10px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .strength-icon {
+      width: 36px; height: 36px;
+      border-radius: 8px;
+      background: #E1F5EE;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      font-size: 18px;
+    }
+
+    .strength-title { font-size: 14px; font-weight: 700; margin-bottom: 3px; }
+    .strength-desc {
+      font-size: 12px; color: #666;
+      font-family: 'DM Mono', monospace; font-weight: 300;
+      line-height: 1.5;
+    }
+
+    .interest-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .interest-chip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      background: #f7f7f7;
+      border: 0.5px solid #e5e5e5;
+      border-radius: 100px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .interest-chip i { color: #1D9E75; font-size: 15px; }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .contact-item {
+      display: flex; align-items: center; gap: 12px;
+      padding: 14px 16px;
+      background: #f7f7f7;
+      border: 0.5px solid #e5e5e5;
+      border-radius: 8px;
+      font-family: 'DM Mono', monospace;
+      font-size: 13px; color: #1a1a1a;
+      text-decoration: none;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .contact-item:hover { background: #eefaf5; border-color: #1D9E75; }
+    .contact-item i { color: #1D9E75; font-size: 20px; flex-shrink: 0; }
+
+    .contact-label { font-size: 10px; color: #aaa; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 2px; }
+    .contact-value { font-size: 13px; color: #1a1a1a; word-break: break-all; }
+
+    footer {
+      padding: 1.5rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 0.5px solid #e5e5e5;
+    }
+
+    .footer-text {
+      font-family: 'DM Mono', monospace;
+      font-size: 12px; color: #aaa;
+    }
+
+    .status-dot {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-family: 'DM Mono', monospace;
+      font-size: 12px; color: #1D9E75;
+    }
+
+    .pulse {
+      width: 8px; height: 8px;
+      background: #1D9E75;
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.5; transform: scale(0.85); }
+    }
+
+    @media (max-width: 600px) {
+      .nav-links { gap: 0.75rem; }
+      .edu-item, .intern-item { grid-template-columns: 1fr; gap: 0.25rem; }
+      .hero h1 { letter-spacing: -1px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">Rekha<span>.</span>dev</div>
+    <ul class="nav-links">
+      <li><a href="#objective">Objective</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#internships">Internships</a></li>
+      <li><a href="#strengths">Strengths</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <svg class="grid-bg" viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <pattern id="g" width="30" height="30" patternUnits="userSpaceOnUse">
+          <path d="M 30 0 L 0 0 0 30" fill="none" stroke="#000" stroke-width="0.5"/>
+        </pattern>
+      </defs>
+      <rect width="300" height="300" fill="url(#g)"/>
+    </svg>
+
+    <div class="hero-tag">&#x2022; Open to Internship Opportunities</div>
+    <h1>Hi, I'm <span class="accent">Baladasi Rekha</span></h1>
+
+    <div class="hero-meta">
+      <div class="hero-meta-item">
+        <i class="ti ti-mail"></i> royalrekha053@gmail.com
+      </div>
+      <div class="hero-meta-item">
+        <i class="ti ti-phone"></i> +91 81868 58455
+      </div>
+      <div class="hero-meta-item">
+        <i class="ti ti-map-pin"></i> Madanapalle, Andhra Pradesh
+      </div>
+    </div>
+
+    <div class="hero-cta">
+      <a href="#projects" class="btn-primary">View Projects ↓</a>
+      <a href="#contact" class="btn-ghost">Contact Me</a>
+    </div>
+  </section>
+
+  <!-- CAREER OBJECTIVE -->
+  <section id="objective">
+    <div class="section-label">About me</div>
+    <div class="section-title">Career Objective</div>
+    <p class="objective-text">
+      Motivated and detail-oriented student seeking an opportunity to intern with UIDAI to gain practical exposure in technology, data management, and digital identity systems, while contributing to innovative and impactful projects.
+    </p>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="section-label">Academic background</div>
+    <div class="section-title">Educational Qualifications</div>
+    <div class="edu-list">
+
+      <div class="edu-item">
+        <div class="edu-year">2023 —<br>2027</div>
+        <div>
+          <div class="edu-degree">B.Tech — Computer Science & Engineering</div>
+          <div class="edu-school">Madanapalle Institute of Technology & Science</div>
+          <div class="edu-detail">CGPA: 7.5 / 10</div>
+        </div>
+      </div>
+
+      <div class="edu-item">
+        <div class="edu-year">Intermediate<br>Class XII</div>
+        <div>
+          <div class="edu-degree">Intermediate (MPC) — Class XII</div>
+          <div class="edu-school">Sri Venkat Reddy Siddharatha Junior College</div>
+          <div class="edu-detail">Percentage: 57%</div>
+        </div>
+      </div>
+
+      <div class="edu-item">
+        <div class="edu-year">SSC<br>Class X</div>
+        <div>
+          <div class="edu-degree">SSC — Class X</div>
+          <div class="edu-school">Z.P High School</div>
+          <div class="edu-detail">Percentage: 90%</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- TECHNICAL SKILLS -->
+  <section id="skills">
+    <div class="section-label">What I work with</div>
+    <div class="section-title">Technical Skills</div>
+
+    <div class="skills-group">
+      <div class="skills-group-title">Programming Languages</div>
+      <div class="skills-grid">
+        <div class="skill-chip"><span class="skill-dot dot-green"></span>C</div>
+        <div class="skill-chip"><span class="skill-dot dot-green"></span>Java</div>
+        <div class="skill-chip"><span class="skill-dot dot-green"></span>Python</div>
+      </div>
+    </div>
+
+    <div class="skills-group">
+      <div class="skills-group-title">Tools & Technologies</div>
+      <div class="skills-grid">
+        <div class="skill-chip"><span class="skill-dot dot-blue"></span>MS Excel</div>
+        <div class="skill-chip"><span class="skill-dot dot-blue"></span>Git</div>
+        <div class="skill-chip"><span class="skill-dot dot-blue"></span>VS Code</div>
+        <div class="skill-chip"><span class="skill-dot dot-blue"></span>Linux (Ubuntu / Kali)</div>
+        <div class="skill-chip"><span class="skill-dot dot-blue"></span>Windows</div>
+      </div>
+    </div>
+
+    <div class="skills-group">
+      <div class="skills-group-title">Database</div>
+      <div class="skills-grid">
+        <div class="skill-chip"><span class="skill-dot dot-amber"></span>MySQL</div>
+        <div class="skill-chip"><span class="skill-dot dot-amber"></span>SQL</div>
+      </div>
+    </div>
+
+    <div class="skills-group">
+      <div class="skills-group-title">Other Skills</div>
+      <div class="skills-grid">
+        <div class="skill-chip"><span class="skill-dot dot-coral"></span>Data Analysis</div>
+        <div class="skill-chip"><span class="skill-dot dot-coral"></span>Problem Solving</div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="section-label">What I've built</div>
+    <div class="section-title">Projects</div>
+    <div class="projects-grid">
+
+      <div class="project-card card-green">
+        <div class="project-header">
+          <div class="project-icon icon-green">🔍</div>
+          <div>
+            <div class="project-name">Grab Digital Foot-Printing &amp; its Counter Measures</div>
+          </div>
+        </div>
+        <div class="project-desc">Analyzed exposed data such as email IDs, IP addresses, domains, and metadata to understand digital footprints and their security implications.</div>
+        <div class="project-outcome">
+          <i class="ti ti-check" style="font-size:13px; margin-top:2px;"></i>
+          Implemented effective countermeasures to minimize online information leakage.
+        </div>
+        <div class="project-tags">
+          <span class="tag tag-purple">Kali Linux</span>
+          <span class="tag tag-gray">Ubuntu</span>
+          <span class="tag tag-gray">Windows</span>
+          <span class="tag tag-green">Cyber Security</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- INTERNSHIPS -->
+  <section id="internships">
+    <div class="section-label">Work experience</div>
+    <div class="section-title">Internship / Training</div>
+    <div class="intern-list">
+
+      <div class="intern-item">
+        <div class="intern-duration">Jun 2025 —<br>Aug 2025<br>(3 Months)</div>
+        <div>
+          <div class="intern-role">Virtual Intern — Networking</div>
+          <div class="intern-company">Cisco Networking Academy</div>
+          <div class="intern-desc">Completed a 3-month virtual internship with Cisco Networking Academy, gaining hands-on exposure to networking fundamentals, protocols, and digital infrastructure concepts through the Cisco curriculum.</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ACHIEVEMENTS -->
+  <section id="achievements">
+    <div class="section-label">Recognition</div>
+    <div class="section-title">Achievements</div>
+    <div class="achieve-list">
+      <div class="achieve-item">
+        <i class="ti ti-shield-check"></i>
+        Participated in Ethical Hacking Workshop
+      </div>
+      <div class="achieve-item">
+        <i class="ti ti-trophy"></i>
+        Participated in Hackathon — Supraja Technologies
+      </div>
+    </div>
+  </section>
+
+  <!-- STRENGTHS -->
+  <section id="strengths">
+    <div class="section-label">What I bring</div>
+    <div class="section-title">Strengths</div>
+    <div class="strengths-grid">
+
+      <div class="strength-card">
+        <div class="strength-icon">📚</div>
+        <div>
+          <div class="strength-title">Quick Learner</div>
+          <div class="strength-desc">Ability to pick up new technologies and concepts rapidly and apply them effectively.</div>
+        </div>
+      </div>
+
+      <div class="strength-card">
+        <div class="strength-icon">🗣️</div>
+        <div>
+          <div class="strength-title">Good Communication</div>
+          <div class="strength-desc">Able to express ideas clearly and collaborate effectively with peers and mentors.</div>
+        </div>
+      </div>
+
+      <div class="strength-card">
+        <div class="strength-icon">🤝</div>
+        <div>
+          <div class="strength-title">Teamwork &amp; Adaptability</div>
+          <div class="strength-desc">Works well in teams, adapts to changing environments, and contributes positively to group goals.</div>
+        </div>
+      </div>
+
+      <div class="strength-card">
+        <div class="strength-icon">🧩</div>
+        <div>
+          <div class="strength-title">Problem-Solving Ability</div>
+          <div class="strength-desc">Strong analytical mindset to break down complex problems and find practical solutions.</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- AREAS OF INTEREST -->
+  <section id="interests">
+    <div class="section-label">Passions</div>
+    <div class="section-title">Areas of Interest</div>
+    <div class="interest-grid">
+      <div class="interest-chip"><i class="ti ti-shield-lock"></i> Cyber Security</div>
+      <div class="interest-chip"><i class="ti ti-brain"></i> Data Science</div>
+      <div class="interest-chip"><i class="ti ti-robot"></i> Artificial Intelligence</div>
+      <div class="interest-chip"><i class="ti ti-id-badge"></i> Digital Identity Systems (Aadhaar)</div>
+      <div class="interest-chip"><i class="ti ti-building-government"></i> Public Sector Technology</div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="section-label">Get in touch</div>
+    <div class="section-title">Contact</div>
+    <div class="contact-grid">
+
+      <a href="mailto:royalrekha053@gmail.com" class="contact-item">
+        <i class="ti ti-mail"></i>
+        <div>
+          <div class="contact-label">Email</div>
+          <div class="contact-value">royalrekha053@gmail.com</div>
+        </div>
+      </a>
+
+      <a href="tel:+918186858455" class="contact-item">
+        <i class="ti ti-phone"></i>
+        <div>
+          <div class="contact-label">Phone</div>
+          <div class="contact-value">+91 81868 58455</div>
+        </div>
+      </a>
+
+      <a href="#" class="contact-item">
+        <i class="ti ti-map-pin"></i>
+        <div>
+          <div class="contact-label">Address</div>
+          <div class="contact-value">Madanapalle, Andhra Pradesh</div>
+        </div>
+      </a>
+
+      <a href="https://www.linkedin.com/in/rekha-royal" target="_blank" class="contact-item">
+        <i class="ti ti-brand-linkedin"></i>
+        <div>
+          <div class="contact-label">LinkedIn</div>
+          <div class="contact-value">linkedin.com/in/rekha-royal</div>
+        </div>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span class="footer-text">Baladasi Rekha · 2026</span>
+    <span class="status-dot"><span class="pulse"></span> Open to opportunities</span>
+  </footer>
+
+</body>
+</html>
